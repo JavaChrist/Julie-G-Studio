@@ -1,3 +1,4 @@
+import type { GetServerSideProps } from 'next';
 import React, { useState } from 'react';
 import Image from 'next/image';
 import { Instagram, Facebook, ArrowDown, Shield, Mail, Phone, MapPin, Linkedin } from 'lucide-react';
@@ -5,8 +6,18 @@ import Link from 'next/link';
 import Navbar from '../components/ui/Navbar';
 import PortfolioGrid from '../components/ui/PortfolioGrid';
 import ContactModal from '../components/ui/ContactModal';
+import { getPublicPortfolios } from '../lib/portfolioServer';
+import type { Portfolio } from '../types';
 
-export default function Home() {
+export const getServerSideProps: GetServerSideProps<HomeProps> = async () => ({
+  props: { portfolios: await getPublicPortfolios() },
+});
+
+interface HomeProps {
+  portfolios: Portfolio[];
+}
+
+export default function Home({ portfolios }: HomeProps) {
   const [isContactModalOpen, setIsContactModalOpen] = useState(false);
 
   const openContactModal = () => setIsContactModalOpen(true);
@@ -67,7 +78,7 @@ export default function Home() {
       </section>
 
       {/* Section Portfolios */}
-      <PortfolioGrid />
+      <PortfolioGrid portfolios={portfolios} />
 
 
 

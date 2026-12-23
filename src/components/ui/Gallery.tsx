@@ -57,12 +57,22 @@ const Gallery: React.FC<GalleryProps> = ({ images }) => {
             className="relative group cursor-pointer overflow-hidden rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
             onClick={() => openModal(image)}
           >
-            <div className="aspect-square relative">
+            {/* Format 2:3 des portraits. Les autres formats sont montrés en entier
+                sur un fond flou tiré de la même photo (même URL, un seul téléchargement). */}
+            <div className="aspect-[2/3] relative overflow-hidden">
+              <Image
+                src={image}
+                alt=""
+                aria-hidden
+                fill
+                className="object-cover scale-150 blur-xl"
+                sizes="(max-width: 768px) 50vw, 33vw"
+              />
               <Image
                 src={image}
                 alt={`Photo ${index + 1}`}
                 fill
-                className="object-cover"
+                className="object-contain"
                 sizes="(max-width: 768px) 50vw, 33vw"
                 priority={index < 6}
               />

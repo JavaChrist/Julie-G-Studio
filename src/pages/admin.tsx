@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { useRouter } from 'next/router';
-import { Plus, BarChart3, Clock, AlertTriangle, Shield, Loader, ArrowLeft, LogOut } from 'lucide-react';
+import { Plus, BarChart3, Clock, AlertTriangle, Shield, Loader, ArrowLeft, LogOut, Images } from 'lucide-react';
 import { getAllAlbums, extendAlbum, deleteAlbum, disableAlbum, getAdminStats, isUserAdmin } from '../services/adminService';
 import { Album, AdminStats } from '../types';
 import AdminAlbumCard from '../components/ui/AdminAlbumCard';
@@ -220,6 +220,14 @@ const AdminDashboard: React.FC = () => {
             >
               <Plus className="w-5 h-5 mr-2" />
               Créer un album
+            </button>
+
+            <button
+              onClick={() => router.push('/admin/portfolios')}
+              className="inline-flex items-center px-4 py-2 border border-primary-600 text-primary-600 hover:bg-primary-600 hover:text-white rounded-lg transition-colors duration-300 font-medium"
+            >
+              <Images className="w-4 h-4 mr-2" />
+              Mes univers
             </button>
 
             <button

@@ -165,7 +165,7 @@ export const deleteAlbum = async (albumId: string, photos: string[] = []): Promi
  * @param url - URL Firebase Storage
  * @returns Chemin de stockage ou null
  */
-const extractStoragePath = (url: string): string | null => {
+export const extractStoragePath = (url: string): string | null => {
   try {
     // Format: https://firebasestorage.googleapis.com/v0/b/bucket/o/path%2Fto%2Ffile.jpg?alt=media&token=...
     const urlParts = url.split('/o/');

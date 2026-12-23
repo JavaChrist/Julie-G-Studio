@@ -17,8 +17,14 @@ const nextConfig = {
     // Tailles d'images pour srcset
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
 
-    // Domaines externes autorisés (si besoin plus tard)
-    domains: [],
+    // Photos des albums « Mes univers » ajoutées depuis l'admin
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'firebasestorage.googleapis.com',
+        pathname: `/v0/b/${process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET}/o/**`,
+      },
+    ],
   },
 };
 
