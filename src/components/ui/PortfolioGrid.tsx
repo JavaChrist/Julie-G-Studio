@@ -1,67 +1,14 @@
 import React from 'react';
 import Image from 'next/image';
 import { useRouter } from 'next/router';
+import type { Portfolio } from '../../types';
 
-interface PortfolioCategory {
-  id: string;
-  name: string;
-  image: string;
-  description: string;
+interface PortfolioGridProps {
+  portfolios: Portfolio[];
 }
 
-const PortfolioGrid: React.FC = () => {
+const PortfolioGrid: React.FC<PortfolioGridProps> = ({ portfolios }) => {
   const router = useRouter();
-
-  const portfolioCategories: PortfolioCategory[] = [
-    {
-      id: 'mariage',
-      name: 'Mariage',
-      image: '/DSC_0027.jpg',
-      description: ' L’émotion d’un oui'
-    },
-    {
-      id: 'grossesse',
-      name: 'Grossesse',
-      image: '/Femme-enceinte-dans-pres.jpg',
-      description: 'Porter la vie en lumière'
-    },
-    {
-      id: 'nouveau-ne',
-      name: 'Nouveau-né',
-      image: '/DSC_0384.jpg',
-      description: 'Les premiers souffles de la vie'
-    },
-    {
-      id: 'enfants',
-      name: 'Famille & Enfants',
-      image: '/DSC_0813.jpg',
-      description: 'Instants complices en famille'
-    },
-    {
-      id: 'animaux',
-      name: 'Animaux',
-      image: '/DSC_0164.jpg',
-      description: 'Complicités à quatre pattes'
-    },
-    {
-      id: 'portrait',
-      name: 'Sénior',
-      image: '/DSC_0092 (1).jpg',
-      description: 'L’émotion d’une vie en images'
-    },
-    {
-      id: 'spectacle',
-      name: 'Spectacle',
-      image: '/DSC_1244.jpg',
-      description: 'L’\émotion sur scène'
-    },
-    {
-      id: 'entreprise',
-      name: 'Métiers & Entreprises',
-      image: '/DSC_1090.jpg',
-      description: 'Votre savoir-faire en images'
-    }
-  ];
 
   const handleCategoryClick = (categoryId: string) => {
     router.push(`/portfolios/${categoryId}`);
@@ -82,17 +29,17 @@ const PortfolioGrid: React.FC = () => {
 
         {/* Grille des portfolios */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
-          {portfolioCategories.map((category, index) => (
+          {portfolios.map((category, index) => (
             <div
               key={category.id}
               className="relative group cursor-pointer overflow-hidden rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
               onClick={() => handleCategoryClick(category.id)}
             >
               {/* Image de fond */}
-              <div className="aspect-square md:aspect-[4/5] relative">
+              <div className="aspect-[2/3] relative">
                 <Image
-                  src={category.image}
-                  alt={category.name}
+                  src={category.cover}
+                  alt={category.title}
                   fill
                   className="object-cover"
                   sizes="(max-width: 768px) 50vw, 25vw"
@@ -109,10 +56,10 @@ const PortfolioGrid: React.FC = () => {
               {/* Contenu */}
               <div className="absolute bottom-0 left-0 right-0 p-4">
                 <h3 className="text-white text-lg md:text-xl font-bold mb-1">
-                  {category.name}
+                  {category.title}
                 </h3>
                 <p className="text-white/80 text-sm md:text-base">
-                  {category.description}
+                  {category.tagline}
                 </p>
               </div>
 

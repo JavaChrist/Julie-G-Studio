@@ -17,6 +17,12 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
+    // Albums publics « Mes univers » - Lecture publique, écriture admin uniquement
+    match /portfolios/{portfolioId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
     // Collection des utilisateurs (si implémentée)
     match /users/{userId} {
       allow read, write: if request.auth != null && request.auth.uid == userId;
@@ -86,6 +92,27 @@ service firebase.storage {
   updatedAt: "2024-01-20T14:20:00.000Z"
 }
 ```
+
+### Collection `portfolios/{id}`
+
+Contient uniquement ce qui a été créé ou modifié depuis `/admin/portfolios`.
+Les 8 albums d'origine sont dans `src/data/defaultPortfolios.ts` ; un document
+de même id prend le pas sur eux, et `{ deleted: true }` les masque du site.
+
+```javascript
+{
+  title: "Mariage",
+  tagline: "L'émotion d'un oui",  // Phrase courte sur l'accueil
+  description: "Chaque mariage est unique...",
+  cover: "/DSC_0027.jpg",         // Une des photos
+  photos: ["/DSC_0027.jpg", "https://firebasestorage.googleapis.com/..."],
+  order: 0,
+  updatedAt: "2026-12-23T00:00:00.000Z"
+}
+```
+
+Les photos ajoutées sont stockées dans `albums/portfolio-{id}/`, donc couvertes
+par la règle Storage `albums/` ci-dessus.
 
 ### Collection `users/{userId}` (optionnelle)
 

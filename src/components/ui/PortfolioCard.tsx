@@ -21,7 +21,7 @@ const PortfolioCard: React.FC<PortfolioCardProps> = ({ title, image, link }) => 
       className="relative group cursor-pointer overflow-hidden rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
     >
       {/* Image de fond */}
-      <div className="aspect-square md:aspect-[4/5] relative">
+      <div className="aspect-[2/3] relative">
         <Image
           src={image}
           alt={title}

@@ -1,57 +1,25 @@
 import React from 'react';
+import type { GetServerSideProps } from 'next';
 import { ArrowLeft } from 'lucide-react';
 import { useRouter } from 'next/router';
 import PortfolioCard from '../components/ui/PortfolioCard';
+import { getPublicPortfolios } from '../lib/portfolioServer';
+import type { Portfolio } from '../types';
 
-const Portfolios: React.FC = () => {
+interface PortfoliosProps {
+  portfolios: Portfolio[];
+}
+
+export const getServerSideProps: GetServerSideProps<PortfoliosProps> = async () => ({
+  props: { portfolios: await getPublicPortfolios() },
+});
+
+const Portfolios: React.FC<PortfoliosProps> = ({ portfolios }) => {
   const router = useRouter();
 
   const handleBackClick = () => {
     router.push('/');
   };
-
-  const portfolioCategories = [
-    {
-      title: 'Mariage',
-      image: '/DSC_0027.jpg',
-      link: '/portfolios/mariage'
-    },
-    {
-      title: 'Grossesse',
-      image: '/Femme-enceinte-dans-pres.jpg',
-      link: '/portfolios/grossesse'
-    },
-    {
-      title: 'Nouveau-né',
-      image: '/DSC_0384.jpg',
-      link: '/portfolios/nouveau-ne'
-    },
-    {
-      title: 'Famille & Enfants',
-      image: '/DSC_0813.jpg',
-      link: '/portfolios/enfants'
-    },
-    {
-      title: 'Animaux',
-      image: '/DSC_0164.jpg',
-      link: '/portfolios/animaux'
-    },
-    {
-      title: 'Sénior',
-      image: '/DSC_0092 (1).jpg',
-      link: '/portfolios/portrait'
-    },
-    {
-      title: 'Spectacle',
-      image: '/DSC_1244.jpg',
-      link: '/portfolios/spectacle'
-    },
-    {
-      title: 'Métiers & Entreprises',
-      image: '/DSC_1090.jpg',
-      link: '/portfolios/entreprise'
-    }
-  ];
 
   return (
     <div className="min-h-screen bg-white transition-colors duration-300 py-16 px-4">
@@ -81,17 +49,13 @@ const Portfolios: React.FC = () => {
 
         {/* Grille des portfolios */}
         <div className="grid grid-cols-2 md:grid-cols-3 gap-6 md:gap-8">
-          {portfolioCategories.map((category, index) => (
-            <div
-              key={category.title}
-              className={`${index === 4 ? 'col-span-2 md:col-span-1' : ''}`}
-            >
-              <PortfolioCard
-                title={category.title}
-                image={category.image}
-                link={category.link}
-              />
-            </div>
+          {portfolios.map(category => (
+            <PortfolioCard
+              key={category.id}
+              title={category.title}
+              image={category.cover}
+              link={`/portfolios/${category.id}`}
+            />
           ))}
         </div>
 

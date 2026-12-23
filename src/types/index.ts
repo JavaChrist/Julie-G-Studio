@@ -63,6 +63,19 @@ export interface Album {
   updatedAt?: string; // Date ISO string
 }
 
+// Album public de la section « Mes univers » (/portfolios)
+export interface Portfolio {
+  id: string; // Sert aussi d'adresse : /portfolios/{id}
+  title: string;
+  tagline: string; // Phrase courte affichée sur l'accueil
+  description: string;
+  cover: string; // Toujours une des photos, ou '' si l'album est vide
+  photos: string[]; // Chemins dans /public ou URLs Firebase Storage
+  order: number;
+}
+
+export type PortfolioTexts = Pick<Portfolio, 'title' | 'tagline' | 'description'>;
+
 // Interface pour les données du formulaire
 export interface AlbumFormData {
   title: string;
