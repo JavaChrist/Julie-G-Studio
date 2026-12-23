@@ -1,7 +1,15 @@
 import React from 'react';
+import { ArrowLeft } from 'lucide-react';
+import { useRouter } from 'next/router';
 import PortfolioCard from '../components/ui/PortfolioCard';
 
 const Portfolios: React.FC = () => {
+  const router = useRouter();
+
+  const handleBackClick = () => {
+    router.push('/');
+  };
+
   const portfolioCategories = [
     {
       title: 'Mariage',
@@ -48,6 +56,17 @@ const Portfolios: React.FC = () => {
   return (
     <div className="min-h-screen bg-white transition-colors duration-300 py-16 px-4">
       <div className="max-w-6xl mx-auto">
+        {/* Bouton retour */}
+        <div className="mb-8">
+          <button
+            onClick={handleBackClick}
+            className="inline-flex items-center px-4 py-2 text-gray-600 hover:text-gray-900 transition-colors duration-300 group"
+          >
+            <ArrowLeft className="mr-2 w-4 h-4 group-hover:-translate-x-1 transition-transform duration-300" />
+            Retour à l'accueil
+          </button>
+        </div>
+
         {/* Header */}
         <div className="text-center mb-12">
           <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
@@ -82,7 +101,7 @@ const Portfolios: React.FC = () => {
             Chaque univers raconte une histoire unique
           </p>
           <button
-            onClick={() => typeof window !== 'undefined' && window.history.back()}
+            onClick={handleBackClick}
             className="inline-flex items-center px-6 py-3 bg-primary-600 hover:bg-primary-700 text-white rounded-lg transition-colors duration-300 font-medium"
           >
             <svg className="mr-2 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
