@@ -120,7 +120,7 @@ const AdminPortfoliosPage: React.FC = () => {
               key={portfolio.id}
               className="bg-cream-light rounded-xl overflow-hidden border border-gray-200 flex flex-col"
             >
-              <div className="relative aspect-[4/3] bg-gray-200">
+              <div className="relative aspect-[2/3] bg-gray-200">
                 {portfolio.cover ? (
                   <Image
                     src={portfolio.cover}
